@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Home Builder</title>
+  </head>
+  <body>
+    <div id="root"><div class="boot">Đang khởi động JSON Home Builder…</div></div>
+    <script>
+      window.addEventListener('error', function (event) {
+        document.getElementById('root').innerHTML = '<div class="fatal"><b>App không khởi động được</b><br>' + String(event.message || event.error) + '</div>'
+      })
+      window.addEventListener('unhandledrejection', function (event) {
+        document.getElementById('root').innerHTML = '<div class="fatal"><b>App gặp lỗi</b><br>' + String(event.reason?.message || event.reason) + '</div>'
+      })
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
